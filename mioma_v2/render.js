@@ -27,9 +27,10 @@ console.log(`кадров к съёмке: ${todo.length}`);
     p.on('pageerror', e => console.log('ERR', e.message));
     await p.goto(`http://127.0.0.1:${port}/v2/${EP}/page.html?style=${style}&spp=${spp}&lang=${lang}`);
     await p.waitForFunction(() => window.scene3d && window.scene3d.ready, null, { timeout: 300000 });
+    await p.evaluate(t => window.scene3d.render(t), jobs[0][0] / FPS);   // прогрев: шейдеры компилируются на первом кадре
     for (const [n, f] of jobs) {
       await p.evaluate(t => window.scene3d.render(t), n / FPS);
-      fs.writeFileSync(f + '.tmp', await p.screenshot({ type: 'jpeg', quality: 94 }));
+      fs.writeFileSync(f + '.tmp', await p.screenshot({ type: 'jpeg', quality: 94, timeout: 0 }));
       fs.renameSync(f + '.tmp', f);
       if (++done % 60 === 0) { const el = (Date.now() - t0) / 1000; console.log(`${done}/${todo.length}  ${el.toFixed(0)} с, ~${(el / done * (todo.length - done) / 60).toFixed(0)} мин осталось`); }
     }

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Аденомиоз</title>
+<style>
+@font-face{font-family:Mont;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Mont;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Mont,'Noto Color Emoji',sans-serif;color:#fff}
+canvas{display:block;width:1080px;height:1920px;position:absolute;left:0;top:0}
+#vig{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 30%,rgba(90,0,10,.55) 70%,rgba(20,0,0,.95) 100%)}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+#scan{position:absolute;left:0;right:0;height:160px;opacity:0;background:linear-gradient(180deg,rgba(120,220,255,0) 0%,rgba(120,220,255,.35) 50%,rgba(120,220,255,0) 100%)}
+.ov{position:absolute;left:0;right:0;display:flex;justify-content:center;opacity:0}
+.tag>div{background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 22px;font-weight:700;font-size:36px;letter-spacing:.5px;backdrop-filter:blur(6px)}
+.hook>div{width:920px;text-align:center;font-weight:800;font-size:82px;line-height:1.08;text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.hook b{color:#ff4d5e}
+.title>div{width:920px;text-align:center}
+.title .k{display:inline-block;font-weight:700;font-size:30px;letter-spacing:6px;text-transform:uppercase;color:#ff8a96;margin-bottom:10px}
+.title .h{font-weight:800;font-size:66px;line-height:1.1;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.title .h b{color:#ff6b78}
+.list>div{display:flex;flex-direction:column;gap:14px;align-items:flex-start;width:820px}
+.list .row{display:flex;align-items:center;gap:18px;font-weight:700;font-size:46px;background:rgba(10,8,12,.55);border-left:6px solid #ff4d5e;padding:12px 22px;border-radius:8px;opacity:0}
+.sub>div{max-width:920px;background:rgba(8,8,10,.62);border-radius:16px;padding:14px 26px;font-weight:600;font-size:38px;line-height:1.25;text-align:center}
+.cta>div{width:900px;box-sizing:border-box;background:#ffffff;color:#14090c;border-radius:22px;padding:24px 30px;text-align:center;font-weight:800;font-size:58px;line-height:1.12;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.cta b{color:#d8203a}
+.tiny>div{max-width:880px;font-weight:500;font-size:27px;line-height:1.3;text-align:center;color:rgba(255,255,255,.8)}
+.lbl{position:absolute;opacity:0;font-weight:700;font-size:32px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.lbl i{position:absolute;height:3px;background:#fff;transform-origin:0 50%;box-shadow:0 1px 6px rgba(0,0,0,.6)}
+.lbl span{display:inline-block;background:rgba(8,8,10,.6);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 14px}
+.lbl em{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/", "three/examples/jsm/": "../../node_modules/three/examples/jsm/", "n8ao": "../../node_modules/n8ao/dist/N8AO.js", "postprocessing": "../../node_modules/postprocessing/build/index.js" } }</script>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="scan"></div><div id="layer"></div><div id="black"></div></div>
+<script type="module">
+  const S = await import('./scene.js');
+  const info = await S.init(document.getElementById('c'), document.getElementById('layer'));
+  await document.fonts.ready;
+  window.scene3d = { render: (t) => { S.render(t); return true; }, info, ready: true };
+</script>
+</body></html>
