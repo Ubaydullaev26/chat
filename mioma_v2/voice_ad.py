@@ -28,6 +28,19 @@ LINES = [
 ]
 LANG = os.environ.get("LANG_CODE", "ru")
 SUF = "" if LANG == "ru" else "_" + LANG
+if LANG == "uz":
+    VOICES = {"nar": ("uz-UZ-MadinaNeural", "+0%", "+0Hz")}
+    LINES = [
+        ("nar", "Dugonamning to‘yi. Musiqa, raqs… menda esa hayzning birinchi kuni.", {"shot": "wedding"}),
+        ("nar", "Og‘riq shunchalik kuchliki, ko‘zim qorong‘ilashib ketadi. Va bu har oy takrorlanadi.", {"shot": "pain"}),
+        ("nar", "Bu normal emas. Bunday og‘riq adenomioz belgisi bo‘lishi mumkin.", {"shot": "uterus"}),
+        ("nar", "Bachadonning ichki qavati — endometriy — uning mushak devoriga o‘sib kiradi.", {"shot": "cut"}),
+        ("nar", "Hayz paytida bu joylardan devorning ichida qon ketadi. Shuning uchun kuchli og‘riq, mo‘l hayz bo‘ladi va bachadon kattalashadi.", {"shot": "bleed"}),
+        ("nar", "Adenomiozni ultratovush tekshiruvi yoki MRT orqali aniqlash mumkin.", {"shot": "mri"}),
+        ("nar", "Gormonlar va operatsiyadan tashqari bachadon arteriyalari embolizatsiyasi ham bor.", {"shot": "ema1"}),
+        ("nar", "Qo‘ldagi kichik teshik orqali shifokor zararlangan to‘qimani oziqlantiradigan tomirlarni berkitadi. Ko‘p ayollarda og‘riq va qon ketish sezilarli kamayadi, bachadon esa saqlanib qoladi.", {"shot": "ema2"}),
+        ("nar", "Bu usul sizga mos keladimi — buni shifokor tekshiruvdan keyin hal qiladi. Izohlarda yozing, batafsil aytib beramiz.", {"shot": "end"}),
+    ]
 START, GAP_AFTER = 0.25, {"dil": 0.3, "mad": 0.22, "nar": 0.45}
 TAIL = 2.4
 

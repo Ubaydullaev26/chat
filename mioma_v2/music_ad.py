@@ -1,11 +1,13 @@
 """Звук ролика «Аденомиоз»: праздничная музыка на свадьбе глохнет на боли, стучит сердце;
 в медицинской части — спокойный эмбиент и мягкие акценты; голос сверху, музыка под ним тише.
-Запуск: python3 music_ad.py   (нужны voice_ad.wav и three/v2/ad/lines.json) → mix_ad.wav"""
-import json, wave
+Запуск: python3 music_ad.py   (нужны voice_ad.wav и three/v2/ad/lines.json) → mix_ad.wav;  LANG_CODE=uz — узбекская версия (_uz)"""
+import json, os, wave
 import numpy as np
 
+LANG = os.environ.get('LANG_CODE', 'ru'); SUF = '' if LANG == 'ru' else '_' + LANG
+
 SR = 44100
-J = json.load(open('three/v2/ad/lines.json')); L = J['lines']; DUR = J['duration']
+J = json.load(open(f'three/v2/ad/lines{SUF}.json')); L = J['lines']; DUR = J['duration']
 N = int(SR * DUR); t = np.arange(N) / SR
 rng = np.random.default_rng(4)
 hz = lambda n: 440 * 2 ** ((n - 69) / 12)
@@ -70,7 +72,7 @@ add(bell(1175, 2.5), at(7, 0.6), 0.12)                    # «матка сох�
 for k, f in enumerate((784, 988, 1175, 1568)): add(bell(f), at(8, 0.15) + k * 0.12, 0.09)
 
 # ---- голос и приглушение музыки под ним
-with wave.open('voice_ad.wav') as w:
+with wave.open(f'voice_ad{SUF}.wav') as w:
     v = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
 v = np.pad(v, (0, max(0, N - len(v))))[:N]
 on = np.zeros(N)
@@ -81,6 +83,6 @@ music = np.tanh(mix * 1.3); music /= np.max(np.abs(music)) / 0.8
 fade = np.minimum(1, t / 0.2) * np.clip((DUR - t) / 2.0, 0, 1)
 out = music * 0.5 * (duck * fade)[:, None] + v[:, None] * 0.92
 out /= np.max(np.abs(out)) / 0.95
-with wave.open('mix_ad.wav', 'wb') as w:
+with wave.open(f'mix_ad{SUF}.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())
-print('mix_ad.wav готов')
+print(f'mix_ad{SUF}.wav готов')

@@ -17,6 +17,15 @@ const TXT = {
     lbl: { endo: 'эндометрий', myo: 'мышца матки', isl: 'очаги аденомиоза', art: 'маточная артерия', cath: 'катетер' },
     cta: 'Напишите <b>«ЭМА»</b> в комментариях 👇', tiny: 'Подходит не всем. Метод лечения выбирает врач после обследования',
   },
+  uz: {
+    pov: 'POV: dugonamning to‘yi 💍', hook: 'Hushdan ketguncha og‘riq — <b>normal EMAS</b>',
+    uterus: ['bo‘lishi mumkin', '<b>Adenomioz</b>'], cut: ['nima sodir bo‘ladi', 'Endometriy mushakka <b>o‘sib kiradi</b>'],
+    bleed: ['belgilar', 'Har oy o‘choqlar <b>qonaydi</b>'], rows: ['🩸 Mo‘l hayz', '⚡ Kuchli og‘riq', '⬆️ Bachadon kattalashadi'],
+    mri: ['tashxis', '<b>UTT</b> yoki <b>MRT</b>da ko‘rinadi'], ema1: ['kesiksiz davolash', '<b>EMA</b> — bachadon arteriyalari embolizatsiyasi'],
+    ema2: ['qanday ishlaydi', 'Mikrosferalar <b>o‘choqlar oziqlanishini</b> to‘xtatadi'], heal: ['natija', 'Og‘riq va qon ketish <b>kamayadi</b>, bachadon saqlanadi'],
+    lbl: { endo: 'endometriy', myo: 'bachadon mushagi', isl: 'adenomioz o‘choqlari', art: 'bachadon arteriyasi', cath: 'kateter' },
+    cta: 'Izohlarda <b>«EMA»</b> deb yozing 👇', tiny: 'Hammaga ham mos emas. Davolash usulini shifokor tekshiruvdan keyin tanlaydi',
+  },
 };
 const q = new URLSearchParams(location.search);
 const LANG = q.get('lang') || 'ru', T = TXT[LANG] || TXT.ru;
