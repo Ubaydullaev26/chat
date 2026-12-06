@@ -6,6 +6,7 @@ three/v2/*
 !three/v2/em/
 !three/v2/ep/
 !three/v2/ad/
+!three/v2/tt/
 out/
 frames/
 *.wav
@@ -17,3 +18,4 @@ frames_em*/
 frames_ep*/
 voice_cache/
 frames_ad*/
+frames_tt*/
