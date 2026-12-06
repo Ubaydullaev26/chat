@@ -79,7 +79,8 @@ function makeClinic(e) {
 }
 
 export async function init(canvas, layer) {
-  const J = await (await fetch(LANG === 'ru' ? './lines.json' : `./lines_${LANG}.json`)).json();
+  const lf = new URLSearchParams(location.search).get('lines');
+  const J = await (await fetch(lf ? `./${lf}.json` : LANG === 'ru' ? './lines.json' : `./lines_${LANG}.json`)).json();
   L = J.lines; DUR = J.duration;
   eng = await createEngine(canvas);
   eng.look({ sunDir: W.SUN, sun: '#fff0d8', sunI: 3.0, sky: '#c2dcff', skyI: 1.2, ground: '#b48a62' });
@@ -93,7 +94,7 @@ export async function init(canvas, layer) {
   // живот Мадины: эллипсоид в той же ткани хан-атласа, что и платье
   let dress = null; mad.chest.traverse((o) => { if (!dress && o.isMesh && o.material && o.material.map) dress = o.material; });
   belly = eng.mesh(new THREE.SphereGeometry(1, 40, 28), dress || eng.M('cloth', 0xc0405e), mad.chest);
-  belly.scale.set(0.105, 0.11, 0.1); belly.position.set(0, MADINA.torso.y0 + 0.09, MADINA.torso.r * MADINA.torso.zs * 0.55);
+  belly.scale.set(0.118, 0.13, 0.115); belly.position.set(0, MADINA.torso.y0 + 0.15, MADINA.torso.r * MADINA.torso.zs * 0.62);
   makeClinic(eng);
   proc = makeProcedure(eng);
   bladder = eng.mesh(new THREE.SphereGeometry(0.42, 40, 28), eng.M('enamel', 0xf0cf6a, { unique: true }), proc.U, [0, -1.55, 0.85]);
@@ -105,7 +106,7 @@ export async function init(canvas, layer) {
     ov.cards = T.cards.map((c, i) => mkOv('pill', c, 280 + i * 118, layer));
     ov.ema = mkOv('lab', T.ema, 280, layer); ov.shrink = mkOv('lab', T.shrink, 280, layer); ov.keep = mkOv('green', T.keep, 1250, layer);
     ov.sub = mkOv('sub', '', 1450, layer);
-    ov.cta = mkOv('cta2', T.cta, 270, layer); ov.tiny = mkOv('tiny', T.tiny, 520, layer);
+    ov.cta = mkOv('cta2', T.cta, 270, layer); ov.tiny = mkOv('tiny', T.tiny, 610, layer);
     ov.flash = document.getElementById('flash');
   }
   return { duration: DUR, fps: 30 };
@@ -123,13 +124,13 @@ const O = (x, y, z) => [x + 300, y, z];
 function camera(t) {
   const [t0, name, t1] = shotAt(t), u = t - t0, k = clamp(u / (t1 - t0));
   // первый кадр: тётя тянется к животу Мадины — живот и рука в центре кадра
-  if (name === 'belly2') return { pos: [lerp(0.9, 0.75, k), 1.35, lerp(4.6, 4.1, k)], look: [0.05, 1.12, 1.68], fov: 31 };
+  if (name === 'belly2') return { pos: [lerp(1.0, 0.85, k), 1.4, lerp(5.6, 5.1, k)], look: [0.02, 1.12, 1.68], fov: 33 };
   if (name === 'madCU') return { pos: [-0.75 + 0.02 * u, 1.5, 3.95 - 0.06 * u], look: [0.32, 1.48, 1.75], fov: 31 };
   if (name === 'madCU2') return { pos: [-0.7, 1.5, 3.8 - 0.05 * u], look: [0.32, 1.48, 1.75], fov: 30 };
   if (name === 'all') return { pos: [0.15, 1.7, 6.4 - 0.08 * u], look: [0, 1.25, 1.3], fov: 34 };
   // «зеркало»: Мадина одна, руки на животе
   if (name === 'mirror') return { pos: [-1.1 + 0.03 * u, 1.3, 3.2 - 0.06 * u], look: [0.32, 1.15, 1.75], fov: 30 };
-  if (name === 'doc') return { pos: [CLINIC.x + 0.05 - 0.02 * u, 1.5, CLINIC.z + 2.7 - 0.05 * u], look: [CLINIC.x + 0.25, 1.35, CLINIC.z - 0.5], fov: 34 };
+  if (name === 'doc') return { pos: [CLINIC.x + 0.35 - 0.02 * u, 1.55, CLINIC.z + 3.0 - 0.05 * u], look: [CLINIC.x + 0.15, 1.32, CLINIC.z - 0.5], fov: 38 };
   if (name === 'after') return { pos: [0.6 - 0.02 * u, 1.45, 4.6 - 0.06 * u], look: [0.0, 1.32, 1.68], fov: 31 };
   if (name === 'fin') { const a = -0.3 + 0.12 * u, r = 5.6; return { pos: [Math.sin(a) * r, 1.7, 1.5 + Math.cos(a) * r], look: [0, 1.25, 1.4], fov: 34 }; }
   if (name === 'grow' || name === 'shrink') {
